@@ -99,7 +99,7 @@ mod msg {
 
     pub fn conflict(path: &str) -> String {
         trf!(
-            "The file was changed outside Zyrite: {path}",
+            "The file was changed outside ZyRite: {path}",
             "文件已在外部被修改：{path}"
         )
     }

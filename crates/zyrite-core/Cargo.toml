@@ -1,6 +1,6 @@
 [package]
 name = "zyrite-core"
-description = "Zyrite 核心库：文件读写、库（文件树、监听、文件操作）、恢复缓存（以后加入索引、链接图、审阅、批注）"
+description = "ZyRite 核心库：文件读写、库（文件树、监听、文件操作）、恢复缓存（以后加入索引、链接图、审阅、批注）"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

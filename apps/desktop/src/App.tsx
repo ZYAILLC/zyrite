@@ -132,7 +132,7 @@ export function App() {
   }, [filePath, folder, annotationVersion]);
 
   useEffect(() => {
-    document.title = `${dirty ? '• ' : ''}${fileName} — Zyrite`;
+    document.title = `${dirty ? '• ' : ''}${fileName} — ZyRite`;
     if (isTauri) getCurrentWindow().setTitle(document.title).catch(() => {});
   }, [fileName, dirty]);
 

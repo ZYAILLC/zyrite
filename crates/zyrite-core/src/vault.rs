@@ -189,7 +189,7 @@ pub fn is_text(name: &str) -> bool {
     has_ext(name, TEXT_EXT) || TEXT_NAMES.iter().any(|n| n.eq_ignore_ascii_case(name))
 }
 
-/// 能在 Zyrite 里打开编辑的文件：Markdown 和文本文件
+/// 能在 ZyRite 里打开编辑的文件：Markdown 和文本文件
 pub fn is_document(name: &str) -> bool {
     is_markdown(name) || is_text(name)
 }

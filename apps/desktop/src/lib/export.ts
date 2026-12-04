@@ -130,7 +130,7 @@ export async function buildHtml(src: Source): Promise<string> {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="Zyrite">
+<meta name="generator" content="ZyRite">
 <title>${esc(src.title)}</title>
 <style>
 ${exportStyles()}

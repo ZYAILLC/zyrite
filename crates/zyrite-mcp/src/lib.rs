@@ -1,4 +1,4 @@
-//! Zyrite 的 MCP server：`zyrite mcp --vault <库>`，stdio 传输（每行一条 JSON-RPC 消息）。
+//! ZyRite 的 MCP server：`zyrite mcp --vault <库>`，stdio 传输（每行一条 JSON-RPC 消息）。
 //!
 //! 直接读写库和 `.zyrite/`：写入进审阅队列（`.zyrite/queue/`），批注回复写进 `.zyrite/annotations/`，
 //! 读写记录追加到 `.zyrite/activity.jsonl`。应用开着时通过文件监听实时看到；没开时下次打开再审阅。
@@ -22,17 +22,17 @@ use zyrite_i18n::{tr, trf};
 /// 支持的协议版本，按新到旧
 const PROTOCOL_VERSIONS: &[&str] = &["2025-06-18", "2025-03-26", "2024-11-05"];
 
-const INSTRUCTIONS_EN: &str = "Zyrite is a Markdown editor; this server lets you read and write the user's notes vault. \
-Writes (write_note) don't change files directly: they go into the user's review queue, and the user accepts or rejects each change in Zyrite. \
+const INSTRUCTIONS_EN: &str = "ZyRite is a Markdown editor; this server lets you read and write the user's notes vault. \
+Writes (write_note) don't change files directly: they go into the user's review queue, and the user accepts or rejects each change in ZyRite. \
 The user can leave annotations for you in notes: read them with get_annotations; after changing the file, reply with reply_annotation and set the status to changed. \
 All paths are relative to the vault root, e.g. docs/plan.md. \
-The first time you call a tool, the user has to allow you to access this vault in Zyrite (you wait up to 60 seconds); if access is denied or times out, tell the user instead of retrying again and again.";
+The first time you call a tool, the user has to allow you to access this vault in ZyRite (you wait up to 60 seconds); if access is denied or times out, tell the user instead of retrying again and again.";
 
-const INSTRUCTIONS_ZH: &str = "Zyrite 是一个 Markdown 编辑器，这个 server 让你读写用户的笔记库。\
-写入（write_note）不会直接改文件，而是进入用户的审阅队列，用户在 Zyrite 里逐处接受或拒绝。\
+const INSTRUCTIONS_ZH: &str = "ZyRite 是一个 Markdown 编辑器，这个 server 让你读写用户的笔记库。\
+写入（write_note）不会直接改文件，而是进入用户的审阅队列，用户在 ZyRite 里逐处接受或拒绝。\
 用户可以在笔记里给你留批注：用 get_annotations 读取，修改文件后用 reply_annotation 回复并把状态改成 changed。\
 路径都是相对库根目录的路径，例如 docs/plan.md。\
-第一次调用工具时，用户需要在 Zyrite 里允许你访问这个库（最多等 60 秒）；被拒绝或超时请告诉用户，不要反复重试。";
+第一次调用工具时，用户需要在 ZyRite 里允许你访问这个库（最多等 60 秒）；被拒绝或超时请告诉用户，不要反复重试。";
 
 /// 授权签名密钥从哪里来：正常是系统钥匙串，测试里直接给
 type KeySource = Box<dyn Fn() -> Option<Vec<u8>> + Send>;
@@ -50,11 +50,11 @@ pub struct Server {
     key: KeySource,
     /// 读过的密钥。读钥匙串可能弹系统对话框并卡住，一个进程只读一次
     key_read: Option<Option<Vec<u8>>>,
-    /// 等用户在 Zyrite 里点"允许 / 拒绝"最多多久
+    /// 等用户在 ZyRite 里点"允许 / 拒绝"最多多久
     wait_ms: u64,
 }
 
-/// 钥匙串里的授权签名密钥；Zyrite 第一次授权时创建，这里只读
+/// 钥匙串里的授权签名密钥；ZyRite 第一次授权时创建，这里只读
 fn keychain_key() -> Option<Vec<u8>> {
     let entry = keyring::Entry::new(grants::KEY_SERVICE, grants::KEY_ACCOUNT).ok()?;
     grants::decode_key(&entry.get_password().ok()?)
@@ -244,7 +244,7 @@ impl Server {
         .cloned()
     }
 
-    /// 这个程序能不能访问这个库：有有效授权直接放行；没有就请用户在 Zyrite 里决定
+    /// 这个程序能不能访问这个库：有有效授权直接放行；没有就请用户在 ZyRite 里决定
     fn authorize(&mut self) -> Result<Grant, String> {
         if let Some(g) = self.valid_grant() {
             return Ok(g);
@@ -256,8 +256,8 @@ impl Server {
         };
         if !self.store.app_alive() {
             return Err(trf!(
-                "The user hasn't allowed {who} to access this vault yet. Ask the user to open Zyrite and this vault, then try again: Zyrite will ask whether to allow access.",
-                "用户还没有允许 {who} 访问这个笔记库。请让用户打开 Zyrite 并打开这个库，然后重试：Zyrite 会询问是否允许。"
+                "The user hasn't allowed {who} to access this vault yet. Ask the user to open ZyRite and this vault, then try again: ZyRite will ask whether to allow access.",
+                "用户还没有允许 {who} 访问这个笔记库。请让用户打开 ZyRite 并打开这个库，然后重试：ZyRite 会询问是否允许。"
             ));
         }
         let request = AccessRequest {
@@ -281,15 +281,15 @@ impl Server {
             if self.store.request(&request.id).is_some_and(|r| r.denied) {
                 self.store.remove_request(&request.id);
                 return Err(trf!(
-                    "The user denied {who} access to this vault in Zyrite.",
-                    "用户在 Zyrite 里拒绝了 {who} 访问这个笔记库。"
+                    "The user denied {who} access to this vault in ZyRite.",
+                    "用户在 ZyRite 里拒绝了 {who} 访问这个笔记库。"
                 ));
             }
             if store::now_ms() >= deadline {
                 self.store.remove_request(&request.id);
                 return Err(trf!(
-                    "Timed out after {} seconds waiting for the user to allow {who} in Zyrite. Remind the user to watch for the Zyrite prompt, then try again.",
-                    "等待用户在 Zyrite 里允许 {who} 访问超时（{} 秒）。请提醒用户留意 Zyrite 的弹窗后重试。",
+                    "Timed out after {} seconds waiting for the user to allow {who} in ZyRite. Remind the user to watch for the ZyRite prompt, then try again.",
+                    "等待用户在 ZyRite 里允许 {who} 访问超时（{} 秒）。请提醒用户留意 ZyRite 的弹窗后重试。",
                     self.wait_ms / 1000
                 ));
             }
@@ -446,8 +446,8 @@ impl Server {
             {
                 "name": "get_annotations",
                 "description": tr(
-                    "Read the annotations the user left for agents in Zyrite. status: open (to do), changed (the agent made changes), resolved (done), orphaned (the annotated text can no longer be found).",
-                    "读取用户在 Zyrite 里留给 Agent 的批注。status: open（待处理）、changed（Agent 已修改）、resolved（已解决）、orphaned（原文已找不到批注的位置）。"
+                    "Read the annotations the user left for agents in ZyRite. status: open (to do), changed (the agent made changes), resolved (done), orphaned (the annotated text can no longer be found).",
+                    "读取用户在 ZyRite 里留给 Agent 的批注。status: open（待处理）、changed（Agent 已修改）、resolved（已解决）、orphaned（原文已找不到批注的位置）。"
                 ),
                 "inputSchema": { "type": "object", "properties": {
                     "path": { "type": "string" },
@@ -487,8 +487,8 @@ impl Server {
         ];
         if read_tools.contains(&name) && !config.read {
             return tool_error(tr(
-                "The user turned off read access in Zyrite settings",
-                "用户在 Zyrite 设置里关闭了读取权限",
+                "The user turned off read access in ZyRite settings",
+                "用户在 ZyRite 设置里关闭了读取权限",
             ));
         }
         let result = match name {
@@ -498,8 +498,8 @@ impl Server {
             "write_note" => {
                 if !config.write {
                     return tool_error(tr(
-                        "The user hasn't given you write access (it can be turned on in Zyrite under Settings › MCP)",
-                        "用户没有给你写入权限（在 Zyrite 的 设置 › MCP 里可以打开）"
+                        "The user hasn't given you write access (it can be turned on in ZyRite under Settings › MCP)",
+                        "用户没有给你写入权限（在 ZyRite 的 设置 › MCP 里可以打开）"
                     ));
                 }
                 self.write_note(args, config.direct_write)
@@ -509,8 +509,8 @@ impl Server {
             "reply_annotation" => {
                 if !config.write {
                     return tool_error(tr(
-                        "The user hasn't given you write access (it can be turned on in Zyrite under Settings › MCP)",
-                        "用户没有给你写入权限（在 Zyrite 的 设置 › MCP 里可以打开）"
+                        "The user hasn't given you write access (it can be turned on in ZyRite under Settings › MCP)",
+                        "用户没有给你写入权限（在 ZyRite 的 设置 › MCP 里可以打开）"
                     ));
                 }
                 self.reply_annotation(args)
@@ -682,8 +682,8 @@ impl Server {
             "id": id,
             "path": rel,
             "message": tr(
-                "Submitted to the user's review queue; the file is written only after the user accepts it in Zyrite",
-                "已提交到用户的审阅队列，用户在 Zyrite 里接受后才会写入文件"
+                "Submitted to the user's review queue; the file is written only after the user accepts it in ZyRite",
+                "已提交到用户的审阅队列，用户在 ZyRite 里接受后才会写入文件"
             ),
         }))
     }
@@ -866,7 +866,7 @@ impl Server {
 }
 
 /// `zyrite mcp [--vault <库>] [--lang en|zh-CN]`；不给 --vault 时用当前目录。
-/// 语言：--lang → ZYRITE_LANG 环境变量 → Zyrite 界面上次用的语言 → 英文
+/// 语言：--lang → ZYRITE_LANG 环境变量 → ZyRite 界面上次用的语言 → 英文
 pub fn run_from_args(args: &[String]) -> io::Result<()> {
     let lang = args
         .iter()

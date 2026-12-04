@@ -68,7 +68,7 @@ export function isTextFile(path: string): boolean {
   return !MARKDOWN_EXT.test(name) && (TEXT_EXT.test(name) || TEXT_NAMES.test(name));
 }
 
-/** 能在 Zyrite 里打开编辑的文件：Markdown 或文本文件 */
+/** 能在 ZyRite 里打开编辑的文件：Markdown 或文本文件 */
 export function isDocument(path: string): boolean {
   return MARKDOWN_EXT.test(path) || isTextFile(path);
 }

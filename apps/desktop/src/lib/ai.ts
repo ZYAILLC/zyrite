@@ -6,7 +6,7 @@ import { deps } from './document';
 export * from './aiConfig';
 
 /**
- * 内置 AI：用户自带 key 或本地模型，请求直接发给服务商，不经过任何 Zyrite 或 z-y.ai 的服务器。
+ * 内置 AI：用户自带 key 或本地模型，请求直接发给服务商，不经过任何 ZyRite 或 z-y.ai 的服务器。
  * key 存在系统钥匙串里（Rust 侧），界面只知道"有没有"。
  */
 

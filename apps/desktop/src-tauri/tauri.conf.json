@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Zyrite",
+  "productName": "ZyRite",
   "mainBinaryName": "zyrite",
   "identifier": "ai.z-y.zyrite",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Zyrite",
+        "title": "ZyRite",
         "width": 1200,
         "height": 800,
         "minWidth": 640,
@@ -35,7 +35,7 @@
     "targets": "all",
     "category": "Productivity",
     "shortDescription": "Markdown editor",
-    "longDescription": "Zyrite: an open-source, free Markdown editor built for documents written by AI agents.",
+    "longDescription": "ZyRite: an open-source, free Markdown editor built for documents written by AI agents.",
     "copyright": "Copyright 2026 z-y.ai",
     "license": "Apache-2.0",
     "licenseFile": "../../../LICENSE",

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!-- Zyrite app icon: a strip of paper folded twice into a Z. Front is warm paper, underside is the Signal theme's amber.
+  <!-- ZyRite app icon: a strip of paper folded twice into a Z. Front is warm paper, underside is the Signal theme's amber.
        Used for 48 px and up; icon-small.svg is the heavier version for 16-32 px. -->
   <rect x="100" y="100" width="824" height="824" rx="185" fill="#121314"/>
   <polygon points="296.7,316 727.3,316 542.8,404 296.7,404" fill="#FAFAF8"/>

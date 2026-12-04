@@ -1,6 +1,6 @@
 [package]
 name = "zyrite-mcp"
-description = "Zyrite 的 MCP server（stdio）：让 Claude Code、Cursor、Codex 读写库、处理批注"
+description = "ZyRite 的 MCP server（stdio）：让 Claude Code、Cursor、Codex 读写库、处理批注"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

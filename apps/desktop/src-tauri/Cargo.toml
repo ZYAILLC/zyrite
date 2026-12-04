@@ -1,6 +1,6 @@
 [package]
 name = "zyrite-desktop"
-description = "Zyrite（纸砚）桌面应用"
+description = "ZyRite（纸砚）桌面应用"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

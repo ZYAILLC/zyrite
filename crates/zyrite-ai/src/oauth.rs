@@ -123,13 +123,13 @@ pub async fn listen() -> Result<(TcpListener, u16), AiError> {
 fn page(title: &str, body: &str) -> String {
     format!(
         "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">\
-<title>Zyrite</title><style>body{{font:15px/1.6 -apple-system,system-ui,sans-serif;display:grid;place-items:center;\
+<title>ZyRite</title><style>body{{font:15px/1.6 -apple-system,system-ui,sans-serif;display:grid;place-items:center;\
 min-height:90vh;margin:0 16px;color:#222;background:#f6f7f9}}@media(prefers-color-scheme:dark){{body{{color:#eee;background:#1c1d20}}}}\
 main{{max-width:28em;text-align:center}}</style></head><body><main><h1>{title}</h1><p>{body}</p></main></body></html>"
     )
 }
 
-/// 等第一个打到回调路径的请求，回一个"可以回到 Zyrite 了"的页面，返回它的参数。
+/// 等第一个打到回调路径的请求，回一个"可以回到 ZyRite 了"的页面，返回它的参数。
 /// 其他路径（比如 /favicon.ico）回 404 后继续等。超时由调用方控制。
 pub async fn wait_callback(listener: &TcpListener) -> Result<HashMap<String, String>, AiError> {
     loop {
@@ -172,14 +172,14 @@ pub async fn wait_callback(listener: &TcpListener) -> Result<HashMap<String, Str
             page(
                 zyrite_i18n::tr("You're signed in", "授权完成"),
                 zyrite_i18n::tr(
-                    "You can close this page and go back to Zyrite.",
-                    "可以关掉这个页面，回到 Zyrite 了。",
+                    "You can close this page and go back to ZyRite.",
+                    "可以关掉这个页面，回到 ZyRite 了。",
                 ),
             )
         } else {
             page(
                 zyrite_i18n::tr("Sign-in didn't finish", "授权没有完成"),
-                zyrite_i18n::tr("Go back to Zyrite and try again.", "回到 Zyrite 再试一次。"),
+                zyrite_i18n::tr("Go back to ZyRite and try again.", "回到 ZyRite 再试一次。"),
             )
         };
         let resp = format!(
@@ -361,7 +361,7 @@ pub fn chatgpt_authorize_url(
     let mut params: Vec<(&str, &str)> =
         vec![("client_id", client_id.unwrap_or(CHATGPT_DYNAMIC_CLIENT))];
     if client_id.is_none() {
-        params.push(("agent_name_hint", "Zyrite"));
+        params.push(("agent_name_hint", "ZyRite"));
     }
     params.extend([
         ("ext_agent_host_id", host_id),
@@ -394,8 +394,8 @@ pub fn chatgpt_client_id(
         (None, Some(sent)) => Ok(sent.to_string()),
         (None, None) => Err(AiError::Auth(
             zyrite_i18n::tr(
-                "ChatGPT didn't register Zyrite. Try again.",
-                "ChatGPT 没有完成 Zyrite 的登记，请再试一次。",
+                "ChatGPT didn't register ZyRite. Try again.",
+                "ChatGPT 没有完成 ZyRite 的登记，请再试一次。",
             )
             .into(),
         )),
@@ -575,11 +575,11 @@ mod tests {
     fn query_round_trip() {
         let q = query(&[
             ("callback_url", "http://127.0.0.1:5/auth/callback"),
-            ("app_name", "Zyrite 纸砚"),
+            ("app_name", "ZyRite 纸砚"),
         ]);
         assert!(q.starts_with("callback_url=http%3A%2F%2F127.0.0.1%3A5%2Fauth%2Fcallback&"));
         let back = parse_query(&q);
-        assert_eq!(back["app_name"], "Zyrite 纸砚");
+        assert_eq!(back["app_name"], "ZyRite 纸砚");
         assert_eq!(parse_query("a=1+2&b=%E4%BD%A0")["a"], "1 2");
         assert_eq!(parse_query("b=%E4%BD%A0")["b"], "你");
         assert_eq!(parse_query("c=50%")["c"], "50%");
@@ -594,7 +594,7 @@ mod tests {
             OPENROUTER.redirect_uri(4321),
             "http://localhost:4321/auth/callback"
         );
-        let u = ORCAROUTER.authorize_url(&r, &p, "st", "Zyrite");
+        let u = ORCAROUTER.authorize_url(&r, &p, "st", "ZyRite");
         assert!(u.starts_with("https://www.orcarouter.ai/auth?callback_url="));
         assert!(u.contains("code_challenge_method=S256"));
         assert!(u.contains(&format!("code_challenge={}", p.challenge)));
@@ -611,7 +611,7 @@ mod tests {
                 .1,
         );
         assert_eq!(first["client_id"], "dynamic_agent_client");
-        assert_eq!(first["agent_name_hint"], "Zyrite");
+        assert_eq!(first["agent_name_hint"], "ZyRite");
         assert_eq!(first["redirect_uri"], "http://127.0.0.1:1455/auth/callback");
         assert!(first["scope"].contains("chatgpt.tokens.use.direct"));
         assert_eq!(first["resource"], "https://api.openai.com/v1");

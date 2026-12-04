@@ -28,7 +28,7 @@ pub struct OauthState(Mutex<Option<std::sync::Arc<tokio::sync::Notify>>>);
 
 /// 等用户在浏览器里授权的最长时间
 const OAUTH_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(300);
-/// 钥匙串里：这台电脑的 ChatGPT host id、ChatGPT 给 Zyrite 分配的 client_id（退出登录后也保留，下次登录复用）
+/// 钥匙串里：这台电脑的 ChatGPT host id、ChatGPT 给 ZyRite 分配的 client_id（退出登录后也保留，下次登录复用）
 const CHATGPT_HOST_ID: &str = "chatgpt-host-id";
 const CHATGPT_CLIENT_ID: &str = "chatgpt-client-id";
 
@@ -154,7 +154,7 @@ async fn oauth_flow(app: &AppHandle, provider: &str, key_id: &str) -> Result<(),
                 oauth::OPENROUTER
             };
             let redirect = flow.redirect_uri(port);
-            open(&flow.authorize_url(&redirect, &pkce, &state, "Zyrite"))?;
+            open(&flow.authorize_url(&redirect, &pkce, &state, "ZyRite"))?;
             let params = oauth::wait_callback(&listener).await.map_err(err)?;
             let code = oauth::check_callback(&params, &state).map_err(err)?;
             let key = flow.exchange(&code, &pkce.verifier).await.map_err(err)?;

@@ -1,6 +1,6 @@
 [English](README.md) | 简体中文
 
-<p align="center"><img src="docs/images/cover.jpg" alt="Zyrite：为审阅 AI Agent 写的文档而做的 Markdown 编辑器"></p>
+<p align="center"><img src="docs/images/cover.jpg" alt="ZyRite：为审阅 AI Agent 写的文档而做的 Markdown 编辑器"></p>
 
 <p align="center">
   <a href="https://github.com/ZYAILLC/zyrite/actions/workflows/ci.yml"><img src="https://github.com/ZYAILLC/zyrite/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
@@ -9,15 +9,15 @@
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="平台：macOS、Windows、Linux">
 </p>
 
-Claude Code、Cursor、Codex 这类编程 Agent 现在会写大量 Markdown：方案、规格、文档、笔记。Zyrite 是为这件事做的桌面编辑器：Agent 改了文件，你能看清改了哪些地方，按块接受或拒绝；想让它重写某一段，就在页边写条批注，Agent 通过 MCP 读到后去处理。文件始终是你自己磁盘上的普通 `.md`。
+Claude Code、Cursor、Codex 这类编程 Agent 现在会写大量 Markdown：方案、规格、文档、笔记。ZyRite 是为这件事做的桌面编辑器：Agent 改了文件，你能看清改了哪些地方，按块接受或拒绝；想让它重写某一段，就在页边写条批注，Agent 通过 MCP 读到后去处理。文件始终是你自己磁盘上的普通 `.md`。
 
-![Zyrite 左边是 Markdown 原文，右边是渲染后的预览](docs/images/screenshot-editor.jpg)
+![ZyRite 左边是 Markdown 原文，右边是渲染后的预览](docs/images/screenshot-editor.jpg)
 
 ## 功能
 
 ### 审阅 Agent 的改动
 
-- **按块对比。** Agent 写文件时，不管是直接写磁盘还是通过 MCP，Zyrite 都会拿它和你上次确认的版本比较，标出每一处改动的块。
+- **按块对比。** Agent 写文件时，不管是直接写磁盘还是通过 MCP，ZyRite 都会拿它和你上次确认的版本比较，标出每一处改动的块。
 - **逐处接受或拒绝**，也可以全部接受或全部拒绝。用 `⌥↑` / `⌥↓` 在改动之间跳转。
 - **正在写入提示。** 编辑器会跟着 Agent 正在写的那一块滚动。
 - **冲突处理。** Agent 的改动和你未保存的修改重叠时，可以打开并排合并视图，逐块选择保留哪一边。
@@ -59,7 +59,7 @@ Claude Code、Cursor、Codex 这类编程 Agent 现在会写大量 Markdown：�
 | `get_annotations` | 读取页边批注 |
 | `reply_annotation` | 回复批注、更新状态 |
 
-程序第一次连接时，Zyrite 会询问你是否允许。授权按库保存，用存在系统钥匙串里的密钥签名。默认允许读取和提交改动，直接写盘默认关闭。
+程序第一次连接时，ZyRite 会询问你是否允许。授权按库保存，用存在系统钥匙串里的密钥签名。默认允许读取和提交改动，直接写盘默认关闭。
 
 ### 内置 AI（自带模型）
 
@@ -67,7 +67,7 @@ Claude Code、Cursor、Codex 这类编程 Agent 现在会写大量 Markdown：�
 - 内置 26 个模型服务。按量 API：DeepSeek、通义千问、智谱 GLM、Kimi、豆包、腾讯混元、文心（百度千帆）、MiniMax、硅基流动、OpenAI、Claude、Google Gemini、Grok、OpenRouter、OrcaRouter。订阅：Kimi、智谱、阿里云百炼、MiniMax、火山引擎、腾讯云、百度千帆的编程套餐和 Token Plan，以及 ChatGPT。本地：Ollama、LM Studio。也可以接入任意 OpenAI 兼容、Anthropic 兼容或 Ollama 接口。
 - **用 ChatGPT 套餐：** 点"用 ChatGPT 继续"，通过 OpenAI 官方的 Sign in with ChatGPT 登录，改写的用量算在你的 Plus 或 Pro 套餐里。
 - **免费连接：** OrcaRouter 和 OpenRouter 在浏览器里登录授权后自动保存 API 密钥。OrcaRouter 默认用它的免费模型。
-- 可以添加多个服务，各自同步模型列表，再选一个用于改写。密钥和登录凭据存在系统钥匙串里，请求直接发给你的模型服务商，不经过任何 Zyrite 服务器。
+- 可以添加多个服务，各自同步模型列表，再选一个用于改写。密钥和登录凭据存在系统钥匙串里，请求直接发给你的模型服务商，不经过任何 ZyRite 服务器。
 
 ### 个性化
 
@@ -101,7 +101,7 @@ Claude Code、Cursor、Codex 这类编程 Agent 现在会写大量 Markdown：�
 
 安装包没有代码签名，第一次打开时会有安全提示：
 
-- **macOS：** 如果提示无法打开 Zyrite，到*系统设置 › 隐私与安全性*里点*仍要打开*。
+- **macOS：** 如果提示无法打开 ZyRite，到*系统设置 › 隐私与安全性*里点*仍要打开*。
 - **Windows：** 在 SmartScreen 提示里点*更多信息 › 仍要运行*。
 
 也可以[从源码构建](#从源码构建)。
@@ -150,6 +150,6 @@ tests/corpus/            保真回归语料
 
 ## 许可证
 
-[Apache-2.0](LICENSE)。"Zyrite" 和 "纸砚" 是 z-y.ai 的商标，许可证不授予商标权，fork 后请换名发布，见 [NOTICE](NOTICE)。
+[Apache-2.0](LICENSE)。"ZyRite" 和 "纸砚" 是 z-y.ai 的商标，许可证不授予商标权，fork 后请换名发布，见 [NOTICE](NOTICE)。
 
 Made by [z-y.ai](https://z-y.ai)

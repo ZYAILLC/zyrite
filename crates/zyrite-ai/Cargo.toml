@@ -1,6 +1,6 @@
 [package]
 name = "zyrite-ai"
-description = "Zyrite 内置 AI：OpenAI 兼容、Anthropic、Ollama、ChatGPT 套餐协议的流式对话、模型列表、向量，以及浏览器登录授权"
+description = "ZyRite 内置 AI：OpenAI 兼容、Anthropic、Ollama、ChatGPT 套餐协议的流式对话、模型列表、向量，以及浏览器登录授权"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

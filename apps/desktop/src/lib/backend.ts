@@ -439,7 +439,7 @@ const tauriBackend: Backend = {
   openFileAs: (path, encoding) => call('open_file_as', { path, encoding }),
   saveFile: (path, text, expected, encoding) => call('save_file', { path, text, expected, encoding: encoding ?? null }),
   askUnmappable: (name, encoding) =>
-    ask(t.unmappableMessage(name, encoding), { title: 'Zyrite', kind: 'warning', okLabel: t.saveAsUtf8, cancelLabel: t.cancel }),
+    ask(t.unmappableMessage(name, encoding), { title: 'ZyRite', kind: 'warning', okLabel: t.saveAsUtf8, cancelLabel: t.cancel }),
   loadSession: () => call('session_load'),
   async saveSession(session) {
     await call('session_save', { session: { ...session, updatedMs: 0 } });
@@ -447,7 +447,7 @@ const tauriBackend: Backend = {
   launchPath: () => call('launch_path'),
   async askUnsaved(name) {
     const r = await message(t.unsavedMessage(name), {
-      title: 'Zyrite',
+      title: 'ZyRite',
       kind: 'warning',
       buttons: { yes: t.save, no: t.dontSave, cancel: t.cancel },
     });
@@ -455,14 +455,14 @@ const tauriBackend: Backend = {
   },
   async askConflict(name) {
     const r = await message(t.conflictMessage(name), {
-      title: 'Zyrite',
+      title: 'ZyRite',
       kind: 'warning',
       buttons: { yes: t.overwrite, no: t.reload, cancel: t.cancel },
     });
     return r === t.overwrite || r === 'Yes' ? 'overwrite' : r === t.reload || r === 'No' ? 'reload' : 'cancel';
   },
   async showError(text) {
-    await message(text, { title: 'Zyrite', kind: 'error' });
+    await message(text, { title: 'ZyRite', kind: 'error' });
   },
   openExternal: (url) => openUrl(url),
   allowAssetDirs: (paths) => call('allow_asset_dirs', { paths }),
@@ -474,7 +474,7 @@ const tauriBackend: Backend = {
   countLinkUpdates: (from, to) => call('count_link_updates', { from, to }),
   async askUpdateLinks(name, count) {
     const r = await message(t.updateLinksMessage(name, count), {
-      title: 'Zyrite',
+      title: 'ZyRite',
       kind: 'info',
       buttons: { yes: t.updateLinks, no: t.dontUpdateLinks, cancel: t.cancel },
     });
@@ -483,7 +483,7 @@ const tauriBackend: Backend = {
   trashPath: (path) => call('trash_path', { path }),
   watch: (specs) => call('watch', { specs }),
   onFsChanged: (fn) => listen<FsChange[]>('zyrite://fs-changed', (e) => fn(e.payload)),
-  askTrash: (name) => ask(t.trashMessage(name), { title: 'Zyrite', kind: 'warning', okLabel: t.moveToTrash, cancelLabel: t.cancel }),
+  askTrash: (name) => ask(t.trashMessage(name), { title: 'ZyRite', kind: 'warning', okLabel: t.moveToTrash, cancelLabel: t.cancel }),
   revealInDir: (path) => revealItemInDir(path),
   indexOpen: (root) => call('index_open', { root }),
   noteNames: () => call('note_names'),

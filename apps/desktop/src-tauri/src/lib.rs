@@ -1,4 +1,4 @@
-//! Zyrite 桌面应用入口。业务逻辑放在 `crates/` 下的独立 crate 里，这里只负责组装和暴露命令。
+//! ZyRite 桌面应用入口。业务逻辑放在 `crates/` 下的独立 crate 里，这里只负责组装和暴露命令。
 //!
 //! 读写磁盘、查索引的命令都标成 `async`：Tauri 里不带 async 的命令跑在主线程上，
 //! 1 万篇的库里查反向链接、列笔记名单要几十毫秒，会卡住界面。
@@ -614,7 +614,7 @@ pub fn run() {
             launch_path
         ])
         .build(tauri::generate_context!())
-        .expect("error while building Zyrite")
+        .expect("error while building ZyRite")
         .run(|_app, _event| {
             #[cfg(any(target_os = "macos", target_os = "ios"))]
             if let tauri::RunEvent::Opened { urls } = _event {

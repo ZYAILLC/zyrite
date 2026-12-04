@@ -1,4 +1,4 @@
-//! MCP 接入授权：没授权的程序要等用户在 Zyrite 里点"允许"，篡改授权记录无效
+//! MCP 接入授权：没授权的程序要等用户在 ZyRite 里点"允许"，篡改授权记录无效
 
 use std::fs;
 use std::path::Path;
@@ -98,7 +98,7 @@ fn 应用没开_没授权直接拒绝() {
     let dir = vault();
     let r = run(dir.path(), "read_note", 5_000);
     assert_eq!(r["isError"], true);
-    assert!(text(&r).contains("open Zyrite"), "{r}");
+    assert!(text(&r).contains("open ZyRite"), "{r}");
     assert!(Store::new(dir.path()).requests().is_empty());
 }
 

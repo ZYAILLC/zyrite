@@ -21,7 +21,7 @@ fn 默认英文_可切换中文() {
         r["result"]["instructions"]
             .as_str()
             .unwrap()
-            .starts_with("Zyrite is a Markdown editor"),
+            .starts_with("ZyRite is a Markdown editor"),
         "{r}"
     );
     assert_eq!(
@@ -35,7 +35,7 @@ fn 默认英文_可切换中文() {
         r["result"]["instructions"]
             .as_str()
             .unwrap()
-            .starts_with("Zyrite 是一个 Markdown 编辑器"),
+            .starts_with("ZyRite 是一个 Markdown 编辑器"),
         "{r}"
     );
     assert_eq!(

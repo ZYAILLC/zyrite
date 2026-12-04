@@ -1,4 +1,4 @@
-//! Zyrite 内置 AI：直接调用用户配置的服务商，不经过任何 Zyrite 或 z-y.ai 的服务器。
+//! ZyRite 内置 AI：直接调用用户配置的服务商，不经过任何 ZyRite 或 z-y.ai 的服务器。
 //!
 //! 按协议分（服务商目录在前端，每个服务商对应其中一种协议）：
 //! - OpenAI 兼容（DeepSeek、通义千问、智谱、Kimi、豆包、OpenRouter、LM Studio……）：

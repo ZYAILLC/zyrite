@@ -7,7 +7,7 @@ import { dirname, isUrl, resolvePath } from './paths';
  * 导入的 .css 改写后只作用在编辑区：
  * - `html` / `body` / `:root` / `content` 换成作用域根 `.zy-typora`（编辑区的滚动容器），变量和背景都落在这里
  * - `#write …` 前面加上作用域；其他选择器（`h1`、`.md-fences`…）限定在 `#write` 里
- * - 只用于 Typora 自己界面（侧栏、菜单、导出页）的规则丢掉，不影响 Zyrite 的界面
+ * - 只用于 Typora 自己界面（侧栏、菜单、导出页）的规则丢掉，不影响 ZyRite 的界面
  * - `@import` 递归展开，`url()` 换成可以加载的地址（字体、图片在主题旁边的文件夹里）
  */
 
@@ -155,7 +155,7 @@ export function scopeTyporaCss(css: string, resolve: (rel: string) => string): S
         }
         if (block === null) continue; // @charset、Typora 的 @include-when-export 等
         if (name === 'media' || name === 'supports' || name === 'container' || name === 'layer') {
-          // 打印样式只给 Typora 导出 PDF 用，Zyrite 导出时用自己的打印样式
+          // 打印样式只给 Typora 导出 PDF 用，ZyRite 导出时用自己的打印样式
           if (name === 'media' && /^\s*@media\s+print\b/i.test(head)) continue;
           const inner = walk(block);
           if (inner.trim()) parts.push(`${head}{${inner}}`);

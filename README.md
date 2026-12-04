@@ -1,6 +1,6 @@
 English | [简体中文](README-zh.md)
 
-<p align="center"><img src="docs/images/cover.jpg" alt="Zyrite: the Markdown editor for reviewing what your AI agents write"></p>
+<p align="center"><img src="docs/images/cover.jpg" alt="ZyRite: the Markdown editor for reviewing what your AI agents write"></p>
 
 <p align="center">
   <a href="https://github.com/ZYAILLC/zyrite/actions/workflows/ci.yml"><img src="https://github.com/ZYAILLC/zyrite/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
@@ -9,15 +9,15 @@ English | [简体中文](README-zh.md)
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="Platforms: macOS, Windows, Linux">
 </p>
 
-Coding agents like Claude Code, Cursor and Codex now write a lot of Markdown: plans, specs, docs, notes. Zyrite is a desktop editor built for that loop. When an agent changes a file, you see exactly what changed and accept or reject it block by block. When you want something rewritten, you leave a note in the margin and the agent picks it up over MCP. Your files stay plain `.md` on your own disk.
+Coding agents like Claude Code, Cursor and Codex now write a lot of Markdown: plans, specs, docs, notes. ZyRite is a desktop editor built for that loop. When an agent changes a file, you see exactly what changed and accept or reject it block by block. When you want something rewritten, you leave a note in the margin and the agent picks it up over MCP. Your files stay plain `.md` on your own disk.
 
-![Zyrite with Markdown source on the left and the rendered preview on the right](docs/images/screenshot-editor.jpg)
+![ZyRite with Markdown source on the left and the rendered preview on the right](docs/images/screenshot-editor.jpg)
 
 ## Features
 
 ### Review agent edits
 
-- **Block-level diffs.** When an agent writes to a file, directly on disk or through MCP, Zyrite compares it with the last version you approved and marks each changed block.
+- **Block-level diffs.** When an agent writes to a file, directly on disk or through MCP, ZyRite compares it with the last version you approved and marks each changed block.
 - **Accept or reject each change**, or all at once. Step through changes with `⌥↑` / `⌥↓`.
 - **Live writing indicator.** The editor follows the block an agent is writing right now.
 - **Conflict handling.** If an agent's edit overlaps your unsaved changes, a side-by-side merge view lets you pick per block.
@@ -59,7 +59,7 @@ Coding agents like Claude Code, Cursor and Codex now write a lot of Markdown: pl
 | `get_annotations` | Read margin annotations |
 | `reply_annotation` | Reply to an annotation and update its status |
 
-The first time a program connects, Zyrite asks you to allow it. Grants are per vault and signed with a key kept in your system keychain. By default agents can read and propose changes; writing directly to disk is off.
+The first time a program connects, ZyRite asks you to allow it. Grants are per vault and signed with a key kept in your system keychain. By default agents can read and propose changes; writing directly to disk is off.
 
 ### Built-in AI (bring your own model)
 
@@ -67,7 +67,7 @@ The first time a program connects, Zyrite asks you to allow it. Grants are per v
 - 26 built-in model services. Pay-as-you-go APIs: DeepSeek, Qwen, Zhipu GLM, Kimi, Doubao, Tencent Hunyuan, ERNIE (Baidu Qianfan), MiniMax, SiliconFlow, OpenAI, Claude, Google Gemini, Grok, OpenRouter and OrcaRouter. Subscriptions: coding plans and token plans from Kimi, Zhipu, Alibaba Cloud, MiniMax, Volcano Engine, Tencent Cloud and Baidu, plus ChatGPT. Local: Ollama and LM Studio. Any OpenAI-compatible, Anthropic-compatible or Ollama endpoint works too.
 - **Use your ChatGPT plan:** *Continue with ChatGPT* signs you in through OpenAI's Sign in with ChatGPT, and rewriting counts toward your Plus or Pro plan.
 - **Connect for free:** OrcaRouter and OpenRouter sign you in from the browser and save the API key for you. OrcaRouter starts on its free model.
-- Add several services, sync each one's model list, and pick which one rewrites. Keys and sign-ins are stored in your system keychain, and requests go straight to your provider, never through a Zyrite server.
+- Add several services, sync each one's model list, and pick which one rewrites. Keys and sign-ins are stored in your system keychain, and requests go straight to your provider, never through a ZyRite server.
 
 ### Make it yours
 
@@ -101,7 +101,7 @@ Get the installer for your platform from the [latest release](https://github.com
 
 The installers are not code-signed, so the first launch shows a security prompt:
 
-- **macOS:** if it says Zyrite can't be opened, go to *System Settings › Privacy & Security* and click *Open Anyway*.
+- **macOS:** if it says ZyRite can't be opened, go to *System Settings › Privacy & Security* and click *Open Anyway*.
 - **Windows:** in the SmartScreen dialog, click *More info › Run anyway*.
 
 You can also [build it from source](#build-from-source).
@@ -151,6 +151,6 @@ Issues and pull requests are welcome. Before opening a PR, please run `pnpm test
 
 ## License
 
-[Apache-2.0](LICENSE). "Zyrite" and "纸砚" are trademarks of z-y.ai. The license does not grant trademark rights, so forks must ship under a different name. See [NOTICE](NOTICE).
+[Apache-2.0](LICENSE). "ZyRite" and "纸砚" are trademarks of z-y.ai. The license does not grant trademark rights, so forks must ship under a different name. See [NOTICE](NOTICE).
 
 Made by [z-y.ai](https://z-y.ai)
