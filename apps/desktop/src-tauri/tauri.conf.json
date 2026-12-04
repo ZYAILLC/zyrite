@@ -128,6 +128,21 @@
     "windows": {
       "webviewInstallMode": {
         "type": "downloadBootstrapper"
+      },
+      "wix": {
+        "upgradeCode": "88f773b1-2aa5-5c03-987a-a9f19fd41650"
+      }
+    },
+    "linux": {
+      "deb": {
+        "provides": ["zyrite"],
+        "conflicts": ["zyrite"],
+        "replaces": ["zyrite"]
+      },
+      "rpm": {
+        "provides": ["zyrite"],
+        "conflicts": ["zyrite"],
+        "obsoletes": ["zyrite"]
       }
     }
   }
