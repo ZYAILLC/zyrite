@@ -7,6 +7,7 @@
   <a href="https://github.com/ZYAILLC/zyrite/releases/latest"><img src="https://img.shields.io/github/v/release/ZYAILLC/zyrite" alt="最新版本"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="许可证：Apache-2.0"></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="平台：macOS、Windows、Linux">
+  <a href="https://www.tensorblock.co/mcp/servers/github-zyaillc-zyrite-9efbc38f"><img src="https://mcp-index.tensorblock.co/v1/servers/github-zyaillc-zyrite-9efbc38f/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 Claude Code、Cursor、Codex 这类编程 Agent 现在会写大量 Markdown：方案、规格、文档、笔记。ZyRite 是为这件事做的桌面编辑器：Agent 改了文件，你能看清改了哪些地方，按块接受或拒绝；想让它重写某一段，就在页边写条批注，Agent 通过 MCP 读到后去处理。文件始终是你自己磁盘上的普通 `.md`。
