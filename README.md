@@ -7,6 +7,7 @@ English | [简体中文](README-zh.md)
   <a href="https://github.com/ZYAILLC/zyrite/releases/latest"><img src="https://img.shields.io/github/v/release/ZYAILLC/zyrite" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="Platforms: macOS, Windows, Linux">
+  <a href="https://www.tensorblock.co/mcp/servers/github-zyaillc-zyrite-9efbc38f"><img src="https://mcp-index.tensorblock.co/v1/servers/github-zyaillc-zyrite-9efbc38f/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 Coding agents like Claude Code, Cursor and Codex now write a lot of Markdown: plans, specs, docs, notes. ZyRite is a desktop editor built for that loop. When an agent changes a file, you see exactly what changed and accept or reject it block by block. When you want something rewritten, you leave a note in the margin and the agent picks it up over MCP. Your files stay plain `.md` on your own disk.
